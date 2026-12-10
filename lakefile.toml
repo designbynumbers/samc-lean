@@ -1,0 +1,19 @@
+name = "samc"
+version = "0.1.0"
+defaultTargets = ["Samc"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Samc"
+
+# Independent statement and proved implementation for Comparator.
+# Keep Challenge out of defaultTargets: its theorem deliberately has a hole.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
