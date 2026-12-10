@@ -105,10 +105,14 @@ Palomar's automated editorial review remain to be run through the
 
 The separate Lean-only repository is
 [`designbynumbers/samc-lean`](https://github.com/designbynumbers/samc-lean).
-It is initially private for author review. Before submitting, make that
-repository public, use its exact commit, and add the paper's public
-identifier when available. No archival DOI or Palomar entry has been
-assigned. The ordinary
+It is public. The
+[Palomar preflight workflow](https://github.com/designbynumbers/samc-lean/actions/workflows/palomar-preflight.yml)
+runs Palomar's complete mechanical verification against the selected commit,
+using an explicitly pinned verification pipeline. It can be started manually
+from GitHub Actions. A passing preflight is advisory and does not constitute
+Palomar registration or editorial acceptance. Use the verified commit for
+submission and add the paper's public identifier when available. No archival
+DOI or Palomar entry has been assigned. The ordinary
 [Palomar submission route](https://palomar-registry.org/how-to-submit)
 requires a public GitHub repository. Keeping this package separate allows
 the paper's working repository to remain private.
