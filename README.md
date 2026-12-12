@@ -1,5 +1,7 @@
 # Connectivity of the SAMC state space
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-11-000013.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000013)
+
 Lean 4 formalization accompanying Jason Cantarella and Seth Nelson,
 *Ergodicity of the SAMC Sampler for Fully Packed Chain-Ring Polymer Melts*.
 The manuscript's public preprint identifier will be added when available.
@@ -65,7 +67,7 @@ and `DEVIATIONS.md` are historical development records, including findings
 that were subsequently resolved. Their checkpoint status and worker
 instructions do not describe the current package.
 
-## Verification and Palomar preparation
+## Verification and Palomar registration
 
 The proof development has no unresolved `sorry`, custom axiom, or
 `native_decide`. The main theorem depends only on `propext`,
@@ -96,12 +98,19 @@ they do not represent missing proofs or additional axioms.
 
 Local native verification on 2026-12-09 passed the build, Comparator's
 statement and definition comparison, its axiom checks and Lean kernel replay,
-con-ron in verified mode (11,933 declarations), and NanoDa. The proof sources
-and comparison files in this package match those checks. These diagnostics
-ran without Palomar's Linux sandbox. They are not a full Palomar preflight
-or acceptance. Isolated dependency reconstruction, challenge rendering, and
-Palomar's automated editorial review remain to be run through the
-[official submission workflow](https://submit.palomar-registry.org/llms.txt).
+con-ron in verified mode (11,933 declarations), and NanoDa. These
+diagnostics ran without Palomar's Linux sandbox.
+
+Palomar registered this package on 2026-12-11 as
+[PALOMAR-2026-12-11-000013 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000013&version=1),
+pinned to commit
+[`9d483f1`](https://github.com/designbynumbers/samc-lean/tree/9d483f18ec6df1595962c852909d56b33903a0d9).
+Palomar's verification checked with Comparator that `Solution.lean` proves the
+statement in `Challenge.lean` using only the three axioms above, and checked
+the exported proof with Lean's kernel, con-ron, and NanoDa. Its automated
+review, an AI comparison of the formal statement with the informal theorem,
+identified no problems; it is not human peer review. The entry covers the
+pinned commit only, not later commits to this repository.
 
 The separate Lean-only repository is
 [`designbynumbers/samc-lean`](https://github.com/designbynumbers/samc-lean).
@@ -110,9 +119,7 @@ It is public. The
 runs Palomar's complete mechanical verification against the selected commit,
 using an explicitly pinned verification pipeline. It can be started manually
 from GitHub Actions. A passing preflight is advisory and does not constitute
-Palomar registration or editorial acceptance. Use the verified commit for
-submission and add the paper's public identifier when available. No archival
-DOI or Palomar entry has been assigned. The ordinary
+Palomar registration or editorial acceptance. The ordinary
 [Palomar submission route](https://palomar-registry.org/how-to-submit)
 requires a public GitHub repository. Keeping this package separate allows
 the paper's working repository to remain private.
